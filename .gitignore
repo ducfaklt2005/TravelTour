@@ -1,0 +1,56 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### AI / Agent / Skills (local only) ###
+.agent/
+.agents/
+.claude/
+.impeccable/
+design-system/
+AGENTS.md
+PRODUCT.md
+DESIGN.md
+
+### JVM Crash Logs & Local Tooling ###
+hs_err_pid*.log
+replay_pid*.log
+.postman/
+postman/
+
+### Legacy React Prototype (production UI lives in src/main/resources/static/) ###
+frontend/

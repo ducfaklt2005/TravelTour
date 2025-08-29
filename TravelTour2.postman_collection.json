@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Travel Tour (TravelTour2) — API Seed & Test",
+    "description": "Collection nạp dữ liệu cho TravelTour2 (localhost:8081). Chạy request '1. Đăng nhập Admin' trước — token sẽ tự động lưu vào biến {{token}} cho tất cả request còn lại.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Đăng nhập Admin (chạy đầu tiên — tự lưu token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.token) {",
+              "  pm.collectionVariables.set('token', json.token);",
+              "  console.log('Đã tự lưu JWT token thành công!');",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin123@\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Xem danh sách ID hiện có (Categories)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "3. Xem danh sách ID hiện có (Locations)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{baseUrl}}/api/locations"
+      }
+    },
+    {
+      "name": "4. Xem danh sách ID hiện có (Destinations)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{baseUrl}}/api/destinations"
+      }
+    },
+    {
+      "name": "5. Tạo Danh mục mới (Category)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/categories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categoryName\": \"Khám phá Miền Tây\",\n  \"description\": \"Chợ nổi, miệt vườn trái cây và sinh thái sông nước.\",\n  \"icon\": \"compass\",\n  \"isActive\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Tạo Địa điểm mới (Location)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/locations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locationName\": \"Bến Ninh Kiều\",\n  \"city\": \"Cần Thơ\",\n  \"country\": \"Việt Nam\",\n  \"address\": \"Quận Ninh Kiều, Cần Thơ\",\n  \"description\": \"Trung tâm sông nước miền Tây Nam Bộ.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Tạo Điểm đến mới (Destination)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/destinations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"destinationName\": \"Chợ nổi Cái Răng — Cần Thơ\",\n  \"locationId\": 1,\n  \"description\": \"Nét văn hóa giao thương trên sông đặc sắc bậc nhất Đồng bằng sông Cửu Long.\",\n  \"imageGallery\": \"/images/dest-phuquoc.jpg\",\n  \"popularityScore\": 93,\n  \"attractions\": \"Chợ nổi Cái Răng, Nhà cổ Bình Thủy, Vườn cò Bằng Lăng\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Tạo Tour mới (Tour)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/tours",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tourName\": \"Hành Trình Sông Nước Cần Thơ — Chợ Nổi Cái Răng 2N1Đ\",\n  \"categoryId\": 1,\n  \"destinationId\": 1,\n  \"departureLocationId\": 3,\n  \"description\": \"Dậy sớm đón bình minh trên chợ nổi Cái Răng, thưởng thức hủ tiếu ghe và tham quan miệt vườn trĩu quả.\",\n  \"price\": 2490000,\n  \"duration\": 2,\n  \"maxParticipant\": 16,\n  \"startDate\": \"2027-01-18\",\n  \"endDate\": \"2027-01-19\",\n  \"status\": \"AVAILABLE\",\n  \"images\": \"[\\\"/images/dest-phuquoc.jpg\\\",\\\"/images/dest-hoian.jpg\\\"]\",\n  \"itinerary\": \"Ngày 1: Khởi hành từ TP. HCM đi Cần Thơ, thăm nhà cổ Bình Thủy và du thuyền ăn tối bến Ninh Kiều.\\nNgày 2: Đi thuyền tham quan Chợ nổi Cái Răng sáng sớm, thăm lò hủ tiếu truyền thống và trở về.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Mở Lịch khởi hành & tự sinh ghế (TourSlot)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/tour-slots",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tourId\": 6,\n  \"startDateTime\": \"2027-01-18T07:30:00\",\n  \"endDateTime\": \"2027-01-19T18:00:00\",\n  \"totalSeats\": 16\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Tạo Mã ưu đãi mới (Promotion)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/promotions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"MIENTAY12\",\n  \"discountPercent\": 12,\n  \"usageLimit\": 100,\n  \"validDays\": 90\n}"
+        }
+      }
+    }
+  ]
+}
